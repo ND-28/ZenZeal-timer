@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ZenZeal — Mindfulness & Focus Timer</title>
+<meta name="description" content="A calm night-sky themed Pomodoro-style focus timer with ambient sound and motivational quotes." />
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>ZenZeal</header>
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="container" role="main">
+    <!-- left: timer -->
+    <section class="panel" aria-labelledby="title">
+      <h1 id="title">Mindfulness & Focus Timer</h1>
+      <p class="lead">Pomodoro-style focus sessions with a calm night-sky theme. Toggle ambient sound, set session lengths, and collect gentle quotes after each session.</p>
+
+      <div class="timer-wrap" aria-hidden="false">
+        <div class="clock panel" aria-label="Timer visual">
+          <svg id="progressSvg" width="220" height="220" viewBox="0 0 220 220" class="ring-glow" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#7ee787"/>
+                <stop offset="1" stop-color="#58a6ff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="110" r="96" stroke="rgba(255,255,255,0.04)" stroke-width="12" fill="none"></circle>
+            <circle id="progressCircle" cx="110" cy="110" r="96" stroke="url(#g)" stroke-width="12" fill="none"
+              stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="603.19" transform="rotate(-90 110 110)"></circle>
+          </svg>
+
+          <div class="time-text" role="timer" aria-live="polite">
+            <span class="mm" id="timeDisplay">25:00</span>
+            <span class="label small" id="modeLabel">Focus</span>
+          </div>
+        </div>
+
+        <div style="flex:1; min-width:220px">
+          <div class="controls" role="group" aria-label="timer controls">
+            <button class="btn primary" id="startBtn">Start</button>
+            <button class="btn" id="pauseBtn" disabled>Pause</button>
+            <button class="btn" id="resetBtn">Reset</button>
+          </div>
+
+          <div class="settings" aria-hidden="false">
+            <div class="field">
+              <label class="small" for="focusMin">Focus (min)</label>
+              <input id="focusMin" type="number" min="1" max="120" value="25" />
+            </div>
+            <div class="field">
+              <label class="small" for="breakMin">Break (min)</label>
+              <input id="breakMin" type="number" min="1" max="60" value="5" />
+            </div>
+            <div class="field" style="min-width:120px">
+              <label class="small">Auto start break</label>
+              <select id="autoBreak">
+                <option value="yes">Yes</option>
+                <option value="no" selected>No</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+            <label style="display:flex; gap:8px; align-items:center">
+              <input id="soundToggle" type="checkbox" /> <span class="small">Ambient sound</span>
+            </label>
+            <button class="btn" id="skipBtn" title="Skip to next">Skip</button>
+          </div>
+
+          <div class="small" style="margin-top:10px; color:var(--muted)">
+            Session progress will persist if you refresh the page.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- right: quotes & history -->
+    <aside class="side">
+      <div class="quote-card panel" aria-live="polite">
+        <div style="display:flex; justify-content:space-between; align-items:start">
+          <div>
+            <div style="font-size:0.95rem; color:var(--muted)">Motivational Quote</div>
+            <div id="quoteText" class="quote">“Breathe. Small steps compound.”</div>
+            <div id="quoteWho" class="who">— Mindful Prompt</div>
+          </div>
+          <div>
+            <button class="btn" id="newQuoteBtn">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="history panel">
+        <h4>Recent sessions</h4>
+        <ul class="hist-list" id="histList" aria-live="polite"></ul>
+      </div>
+
+      <div class="panel" style="padding:12px; text-align:center">
+        <div style="font-size:0.95rem; color:var(--muted)">Ambient</div>
+        <div style="font-size:0.9rem; margin-top:8px" class="small">Play soft filtered noise — generated locally in your browser (no external files).</div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="note">Built for calm focus • No data leaves your browser • LocalStorage remembers your session</footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
